@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5f1ea;
+  --color-sand: #e9e2d8;
+  --color-ink: #252521;
+  --color-stone: #77736d;
+  /* #77736D is 4.2:1 on cream, just short of AA. Small text uses this deeper step. */
+  --color-stone-deep: #625e58;
+  --color-clay: #a78d72;
+  --color-clay-deep: #7c6249;
+  --color-line: #d8cfc2;
+
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", Inter, Helvetica, Arial, sans-serif;
+
+  --text-hero: clamp(3.1rem, 6.4vw, 6.75rem);
+  --text-hero--line-height: 0.94;
+  --text-title: clamp(2.4rem, 4.4vw, 4.4rem);
+  --text-title--line-height: 1;
+  --text-heading: clamp(1.75rem, 2.4vw, 2.35rem);
+  --text-heading--line-height: 1.1;
+  --text-lead: clamp(1.06rem, 1.25vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+@layer base {
+  html { background: var(--color-cream); -webkit-text-size-adjust: 100%; }
+  body { color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.018em; font-variant-numeric: lining-nums; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, summary, label[for], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--color-clay); color: #fff; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 100rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+  .section { padding-block: clamp(4.5rem, 9vw, 9rem); }
+  .numeral { font-family: var(--font-display); font-weight: 500; font-variant-numeric: lining-nums; letter-spacing: -0.03em; line-height: 0.85; }
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; text-decoration-color: var(--color-clay); transition: text-decoration-color 0.3s, color 0.3s; }
+  .link:hover { text-decoration-color: var(--color-ink); }
+  .field { width: 100%; height: 3.25rem; padding-inline: 1rem; background: #fff; border: 1px solid #958b7e; border-radius: 2px; font-size: 1rem; }
+  .field::placeholder { color: var(--color-stone); }
+  .field[aria-invalid="true"] { border-color: #9a3324; }
+  .field:focus-visible { outline-offset: 0; }
+}
+
+/* SplitText line masks need room for Cormorant's descenders. */
+.line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

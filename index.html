@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F1EA" />
+    <meta name="description" content="Dermatologist-led skincare in six essentials, with the strength of every active printed on the front of the pack." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pellea | Dermatologist-led skincare" />
+    <meta property="og:description" content="Six essentials, with the strength of every active printed on the front of the pack. Concept storefront." />
+    <meta property="og:image" content="https://faisalahamed10.github.io/pellea/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Pellea | Dermatologist-led skincare</title>
+    <script>
+      // Plays whenever the homepage is loaded, and on the first page of a visit.
+      try { if (sessionStorage.getItem('pellea.loaded') && location.pathname !== '%BASE_URL%') document.documentElement.classList.add('skip-preloader') } catch (e) {}
+    </script>
+    <style>
+      /* Inline so the first paint is already the preloader. Driven by src/lib/preloader.ts */
+      #preloader { --w: min(46svh * .8, 30vw); position: fixed; inset: 0; z-index: 100; color: #252521; font-family: "Cormorant Garamond Variable", Georgia, serif; font-variant-numeric: lining-nums; animation: pl-failsafe 0s 14s forwards; }
+      .skip-preloader #preloader { display: none; }
+      #preloader > * { position: absolute; }
+      .pl-bg { inset: 0; background: #f5f1ea; }
+      .pl-word { left: 0; right: 0; text-align: center; font-size: 2rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+      .pl-win { left: 50%; top: 52%; width: var(--w); aspect-ratio: 4 / 5; translate: -50% -50%; overflow: hidden; clip-path: inset(50% 0 50% 0); background: #e9e2d8; }
+      .pl-win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); }
+      .pl-win img:first-child { clip-path: none; }
+      .pl-roll { top: 52%; overflow: hidden; translate: 0 -50%; font-weight: 500; }
+      .pl-track { transition: transform .52s cubic-bezier(.22, .8, .26, 1); }
+      .pl-track span { display: block; height: var(--h); line-height: var(--h); white-space: nowrap; }
+      .pl-num { --h: 1em; height: 1em; right: calc(50% + var(--w) / 2 + 3.5vw); text-align: right; font-size: clamp(7rem, 16vw, 17rem); letter-spacing: -.035em; }
+      .pl-num small { font-size: .38em; letter-spacing: 0; }
+      .pl-name { --h: 1.3em; height: 1.3em; left: calc(50% + var(--w) / 2 + 3.5vw); font-size: clamp(1.9rem, 3.2vw, 3.4rem); letter-spacing: -.015em; }
+      .pl-roll, .pl-word { opacity: 0; transition: opacity .6s .25s, transform .7s cubic-bezier(.76, 0, .18, 1); }
+      .is-open .pl-roll, .is-open .pl-word { opacity: 1; }
+      .is-leaving .pl-roll { opacity: 0; transition: opacity .3s; }
+      .is-leaving .pl-word { opacity: 0; transition: opacity .3s .5s; }
+      /* Upright phones: number, window and name stack as one group, centred in the space below the logo. */
+      @media (max-width: 767px) and (orientation: portrait) {
+        #preloader { --w: min(68vw, 37svh); --n: min(32vw, 15svh); --mid: calc(50svh + 2.75rem + var(--n) / 2 - 1rem); }
+        .pl-win { top: var(--mid); }
+        .pl-num, .pl-name { left: 0; right: 0; text-align: center; translate: none; }
+        .pl-num { top: calc(var(--mid) - var(--w) * .625 - var(--n) - .5rem); font-size: var(--n); }
+        .pl-name { top: calc(var(--mid) + var(--w) * .625 + .75rem); font-size: min(2.4rem, 5svh); }
+      }
+      /* No scrolling the page behind the curtain on touch screens. */
+      #preloader { touch-action: none; }
+      @media (pointer: coarse) { html:not(.skip-preloader):has(#preloader) { overflow: hidden; } }
+      @keyframes pl-failsafe { to { visibility: hidden; pointer-events: none; } }
+      @media (prefers-reduced-motion: reduce) { #preloader { display: none; } }
+    </style>
+    <noscript><style>#preloader { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div id="preloader" aria-hidden="true"><div class="pl-bg"></div></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
